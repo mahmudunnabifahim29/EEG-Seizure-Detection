@@ -1,0 +1,13 @@
+torch
+torchvision
+torchaudio
+snntorch
+mne
+scikit-learn
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+pyyaml
+tqdm

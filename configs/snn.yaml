@@ -1,0 +1,12 @@
+processed_dir: data/processed
+results_dir: results
+sampling_hz: 173.61
+split_names: [train, validation]
+seeds: [17, 29, 43]
+batch_size: 128
+epochs: 15
+patience: 4
+learning_rate: 0.001
+device: auto
+encoding: rate
+steps: 10

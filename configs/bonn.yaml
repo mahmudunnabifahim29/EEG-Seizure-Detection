@@ -1,0 +1,8 @@
+raw_dir: data/raw
+processed_dir: data/processed
+plot_path: results/bonn-raw-windows.png
+split_seed: 42
+sampling_hz: 173.61
+window_seconds: 1.0
+train_fraction: 0.70
+validation_fraction: 0.15
