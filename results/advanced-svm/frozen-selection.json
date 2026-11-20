@@ -1,0 +1,8 @@
+{
+  "setting": {
+    "C": 1,
+    "gamma": "scale"
+  },
+  "threshold": 0.088371280920019,
+  "selection_f1": 0.950525506280441
+}

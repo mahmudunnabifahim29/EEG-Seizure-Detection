@@ -10,7 +10,7 @@ Updated 2026-11-21 (Asia/Dhaka). Update this file when an experiment, data sourc
 | Day 3 · Baselines and encoding | Complete | Band-power SVM and matched two-layer CNN, with signed rate and delta encoders |
 | Day 4 · Main experiments | Complete | Three CNN seeds and 18 SNN training runs across both encoders and T=5, 10, and 20. Validation selected delta at five steps. |
 | Day 5 · Evaluation and figures | Complete | Frozen test evaluation for all models, 39,675 window predictions, per-layer arithmetic estimates, and five 300 dpi figures. Metrics checked against the window predictions. |
-| Bangla project walkthrough | Complete | [Bangla research guide](paper/RESEARCH_GUIDE_BN.md) with the verified numerical results, worked examples, code map, and viva explanation. The documented replay commands regenerated the archived results without a diff. |
+| Bangla project walkthrough | Complete | [Bangla research guide](paper/গবেষণা-নির্দেশিকা.md) with the verified numerical results, worked examples, code map, and viva explanation. The documented replay commands regenerated the archived results without a diff. |
 | Day 6 · Thesis preparation | Author draft pending | Results interpretation, section checklist, and 15 viva rehearsal topics in `paper/` |
 | Day 7 · Reproducibility and review | Technical replay complete | Fresh clone installed the 44 locked dependencies, fetched Bonn, and regenerated the split manifest, result CSVs and figures byte for byte |
 
@@ -26,3 +26,7 @@ Updated 2026-11-21 (Asia/Dhaka). Update this file when an experiment, data sourc
 Removed 898.3 MiB of package cache, project Python bytecode, and the disposable verification clone. Rechecked the installed runtime and all five local Bonn sets afterward. Raw data, prepared splits, logs, figures, and checkpoints remain available.
 
 The guide assigns first-draft authorship to the student. Manuscript citation checks, any institutional similarity check, and supervisor review follow that draft. Public release, preprint submission, and CHB-MIT validation are later activities. Individual literature entries identify results supported by the primary abstract.
+
+## Advanced benchmark
+
+In progress. Preserve the original results, select model settings using development data, and label any evaluation on the previously reported Bonn test split as a reused-test comparison.

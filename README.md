@@ -2,7 +2,7 @@
 
 This project compares classification performance and estimated synaptic arithmetic costs for matched CNN and spiking CNN baselines on the Bonn EEG dataset. See the [literature notes](paper/day-1-literature.md), [experiment plan](paper/day-1-experiment.md), [work progress](WORK_PROGRESS.md), and [repository structure](STRUCTURE.md).
 
-গবেষণার প্রশ্ন, ডেটা, মডেল ও ফলাফল ধাপে ধাপে বুঝতে [বাংলা গবেষণা নির্দেশিকা](paper/RESEARCH_GUIDE_BN.md) পড়ুন।
+গবেষণার প্রশ্ন, ডেটা, মডেল ও ফলাফল ধাপে ধাপে বুঝতে [বাংলা গবেষণা নির্দেশিকা](paper/গবেষণা-নির্দেশিকা.md) পড়ুন।
 
 ## Held-out results
 
