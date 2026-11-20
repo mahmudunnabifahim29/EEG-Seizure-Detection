@@ -29,4 +29,9 @@ The guide assigns first-draft authorship to the student. Manuscript citation che
 
 ## Advanced benchmark
 
-In progress. Preserve the original results, select model settings using development data, and label any evaluation on the previously reported Bonn test split as a reused-test comparison.
+Complete. Original results are archived alongside the advanced comparison. Validation-selected models and the SVM settings were committed before the follow-up test inference.
+
+- Added a spectral–temporal SVM with nested file-grouped development validation, a waveform-plus-spectrum CNN, and a hybrid feature SNN. F1 on the reused Bonn split increased to 0.955, 0.945, and 0.945, respectively.
+- Added a separate intracranial C–E view, 2,000 paired recording bootstrap resamples, layer-operation cost estimates, and a 300 dpi comparison figure.
+- Repeated SVM model selection and all three frozen evaluations. Every advanced result file reproduced without a Git diff. Checked the original artifacts separately and verified local links and numerical examples in both guides.
+- Expanded and renamed the [Bangla research guide](paper/গবেষণা-নির্দেশিকা.md). The [advanced research notes](paper/advanced-benchmark.md) document the reused benchmark, comparisons, and steps for independent validation.

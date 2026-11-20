@@ -4,7 +4,19 @@ This project compares classification performance and estimated synaptic arithmet
 
 গবেষণার প্রশ্ন, ডেটা, মডেল ও ফলাফল ধাপে ধাপে বুঝতে [বাংলা গবেষণা নির্দেশিকা](paper/গবেষণা-নির্দেশিকা.md) পড়ুন।
 
-## Held-out results
+## Advanced benchmark
+
+The follow-up adds spectral–temporal features to an SVM, a waveform-plus-spectrum CNN, and a hybrid feature SNN. Each improved over its original counterpart on Bonn's reused test split.
+
+| Advanced model | Test accuracy | Seizure F1 | Original seizure F1 |
+|---|---:|---:|---:|
+| Spectral–temporal SVM | 98.14% | 0.955 | 0.648 |
+| Time–frequency CNN | 97.72% | 0.945 | 0.782 |
+| Hybrid feature SNN | 97.72% | 0.945 | 0.371 |
+
+The SVM also averaged 0.949 F1 across five nested, recording-grouped development folds. See the [advanced methods, limits, and replay commands](paper/advanced-benchmark.md) and [comparison results](results/advanced-comparison/summary.csv).
+
+## Original held-out results
 
 The CNN and validation-selected SNN were each trained on Apple MPS with three paired seeds and evaluated on CPU. The table reports mean ± sample standard deviation for the neural models. The SVM and majority reference are single deterministic runs.
 

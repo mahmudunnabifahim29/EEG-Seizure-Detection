@@ -108,7 +108,8 @@ def main() -> None:
     summary = measurements.groupby(["subset", "model"])[metric_names].agg(["mean", "std"])
     summary.to_csv(output / "summary.csv")
     comparisons = []
-    for baseline, candidate in PAIRS:
+    cross_model = ("Time–frequency CNN", "Hybrid feature SNN")
+    for baseline, candidate in [*PAIRS, cross_model]:
         for subset in ("A-E", "C-E"):
             difference = summary.loc[(subset, candidate), ("f1", "mean")] - summary.loc[(subset, baseline), ("f1", "mean")]
             comparisons.append(dict(baseline=baseline, advanced=candidate, subset=subset,
