@@ -2,6 +2,8 @@
 
 This project compares classification performance and estimated synaptic arithmetic costs for matched CNN and spiking CNN baselines on the Bonn EEG dataset. See the [literature notes](paper/day-1-literature.md), [experiment plan](paper/day-1-experiment.md), [work progress](WORK_PROGRESS.md), and [repository structure](STRUCTURE.md).
 
+গবেষণার প্রশ্ন, ডেটা, মডেল ও ফলাফল ধাপে ধাপে বুঝতে [বাংলা গবেষণা নির্দেশিকা](paper/RESEARCH_GUIDE_BN.md) পড়ুন।
+
 ## Held-out results
 
 The CNN and validation-selected SNN were each trained on Apple MPS with three paired seeds and evaluated on CPU. The table reports mean ± sample standard deviation for the neural models. The SVM and majority reference are single deterministic runs.
@@ -42,10 +44,10 @@ A fresh checkout includes the validation logs and the 21 fitted neural checkpoin
 
 ```sh
 export MPLCONFIGDIR="$PWD/.local/matplotlib"
-.venv/bin/python -m src.fetch_bonn
-.venv/bin/python -m src.datasets --config configs/bonn.yaml
-cmp data/processed/split-manifest.csv results/split-manifest.csv
-.venv/bin/python -m src.evaluate --config configs/snn.yaml
+.venv/bin/python -m src.fetch_bonn &&
+.venv/bin/python -m src.datasets --config configs/bonn.yaml &&
+cmp data/processed/split-manifest.csv results/split-manifest.csv &&
+.venv/bin/python -m src.evaluate --config configs/snn.yaml &&
 .venv/bin/python -m src.plots --config configs/snn.yaml
 ```
 

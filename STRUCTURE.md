@@ -13,6 +13,7 @@
 | `data/raw/` | Local Bonn recordings in folders Z/O/N/F/S, equivalent to sets A–E |
 | `data/processed/` | Local split tensors and regenerated split manifest |
 | [results/](results/) | Versioned benchmark artifacts, including checkpoints, split manifest, metrics, predictions, and figures |
+| [paper/RESEARCH_GUIDE_BN.md](paper/RESEARCH_GUIDE_BN.md) | Bangla walkthrough of the research question, implementation, results, and limitations |
 | [paper/](paper/) | Literature, Zotero-ready RIS bibliography, experiment plan, and thesis preparation notes |
 | [requirements.txt](requirements.txt), [requirements-lock.txt](requirements-lock.txt) | Direct dependencies and the verified Apple Silicon environment snapshot |
 | `.venv/`, `.local/` | Local interpreter environment and supporting tools |
