@@ -71,7 +71,7 @@ def train(config: dict) -> None:
 
     fields = ["model", "seed", "epoch", "split", "loss", "accuracy", "f1", "sensitivity", "specificity", "auc", "seconds"]
     with (results / (f"{model_name.lower()}-validation.csv" if experiment else "baseline-validation.csv")).open("w", newline="") as log:
-        writer = csv.DictWriter(log, fieldnames=fields)
+        writer = csv.DictWriter(log, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         if not experiment:
             writer.writerow(dict(model="band-power SVM", split="validation", seconds=time.perf_counter() - started, **svm_metrics))

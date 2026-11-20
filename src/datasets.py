@@ -78,7 +78,7 @@ def prepare(config: dict) -> None:
         print(f"{split}: {len(recordings)} files, {len(labels) - sum(labels)} non-seizure and {sum(labels)} seizure windows")
 
     with (output / "split-manifest.csv").open("w", newline="") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(("split", "set", "recording_id", "label", "windows"))
         writer.writerows(manifest)
     plot_examples(examples, config["sampling_hz"], Path(config["plot_path"]))

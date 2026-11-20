@@ -67,8 +67,10 @@ def plots(config: dict) -> None:
         macs_per_window=("macs_per_window", "sum"),
         arithmetic_pj_per_window=("arithmetic_pj_per_window", "sum"),
     )
-    summary = measurements.merge(model_energy, how="left", on=["model", "seed"])
-    summary.groupby(["subset", "model"])[metric_columns + list(model_energy.columns[2:])].agg(["mean", "std"]).to_csv(output / "test-summary.csv")
+    model_energy["subset"] = "A-E"
+    energy_columns = [column for column in model_energy.columns if column not in ("model", "seed", "subset")]
+    summary = measurements.merge(model_energy, how="left", on=["model", "seed", "subset"])
+    summary.groupby(["subset", "model"])[metric_columns + energy_columns].agg(["mean", "std"]).to_csv(output / "test-summary.csv")
     paired = measurements[(measurements["subset"] == "A-E") & measurements["model"].isin(["cnn", selected])]
     paired = paired.pivot(index="seed", columns="model", values="f1")
     (paired[selected] - paired["cnn"]).rename("snn_minus_cnn_f1").to_csv(output / "paired-f1.csv")
