@@ -12,8 +12,8 @@
 | [src/evaluate.py](src/evaluate.py), [src/energy.py](src/energy.py), [src/plots.py](src/plots.py) | Frozen test evaluation, operation counting, summary tables, and figures |
 | `data/raw/` | Local Bonn recordings in folders Z/O/N/F/S, equivalent to sets A–E |
 | `data/processed/` | Local split tensors and regenerated split manifest |
-| [results/](results/) | Published-in-repository benchmark artifacts, including checkpoints, split manifest, metrics, predictions, and figures |
-| [paper/](paper/) | Literature, experiment plan, and thesis preparation notes |
+| [results/](results/) | Versioned benchmark artifacts, including checkpoints, split manifest, metrics, predictions, and figures |
+| [paper/](paper/) | Literature, Zotero-ready RIS bibliography, experiment plan, and thesis preparation notes |
 | [requirements.txt](requirements.txt), [requirements-lock.txt](requirements-lock.txt) | Direct dependencies and the verified Apple Silicon environment snapshot |
 | `.venv/`, `.local/` | Local interpreter environment and supporting tools |
 

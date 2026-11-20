@@ -1,0 +1,430 @@
+TY  - JOUR
+TI  - Neuromorphic deep spiking neural networks for seizure detection
+AU  - Yang, Yikai
+AU  - Eshraghian, Jason K
+AU  - Duy Truong, Nhan
+AU  - Nikpour, Armin
+AU  - Kavehei, Omid
+PY  - 2023
+JO  - Neuromorphic Computing and Engineering
+VL  - 3
+IS  - 1
+SP  - 014010
+DO  - 10.1088/2634-4386/acbab8
+UR  - https://doi.org/10.1088/2634-4386/acbab8
+ER  -
+
+TY  - JOUR
+TI  - EEG seizure classification with temporal spiking neural networks and mutual information-based feature selection
+AU  - Jebaraj, Goldwyn Sudhakar
+AU  - Elango, Konguvel
+PY  - 2025
+JO  - Journal of Engineering and Applied Science
+VL  - 72
+IS  - 1
+C7  - 218
+DO  - 10.1186/s44147-025-00796-5
+UR  - https://doi.org/10.1186/s44147-025-00796-5
+ER  -
+
+TY  - CONF
+TI  - Epilepsy Seizure Detection and Prediction using an Approximate Spiking Convolutional Transformer
+AU  - Chen, Qinyu
+AU  - Sun, Congyi
+AU  - Gao, Chang
+AU  - Liu, Shih-Chii
+PY  - 2024
+T2  - 2024 IEEE International Symposium on Circuits and Systems (ISCAS)
+DO  - 10.1109/ISCAS58744.2024.10558341
+UR  - https://doi.org/10.1109/ISCAS58744.2024.10558341
+ER  -
+
+TY  - JOUR
+TI  - Hybrid Spike-Encoded Spiking Neural Networks for Real-Time EEG Seizure Detection: A Comparative Benchmark
+AU  - Mehrabi, Ali
+AU  - Sreenivasan, Neethu
+AU  - Gunawardana, Upul
+AU  - Gargiulo, Gaetano
+PY  - 2026
+JO  - Biomimetics
+VL  - 11
+IS  - 1
+SP  - 75
+DO  - 10.3390/biomimetics11010075
+UR  - https://doi.org/10.3390/biomimetics11010075
+ER  -
+
+TY  - JOUR
+TI  - Predicting EEG seizures using graded spiking neural networks
+AU  - Al Musafir, Yazin
+AU  - Mesbah, Mostefa
+PY  - 2025
+JO  - Journal of Neural Engineering
+VL  - 22
+IS  - 2
+SP  - 026007
+DO  - 10.1088/1741-2552/adb455
+UR  - https://doi.org/10.1088/1741-2552/adb455
+ER  -
+
+TY  - CONF
+TI  - Customized Development and Hardware Optimization of a Fully-Spiking SNN for EEG-Based Seizure Detection
+AU  - Muneeb, Abdul
+AU  - Kassiri, Hossein
+PY  - 2024
+T2  - 2024 IEEE Biomedical Circuits and Systems Conference (BioCAS)
+SP  - 1
+EP  - 5
+DO  - 10.1109/biocas61083.2024.10798216
+UR  - https://doi.org/10.1109/biocas61083.2024.10798216
+ER  -
+
+TY  - JOUR
+TI  - Event driven neural network on a mixed signal neuromorphic processor for EEG based epileptic seizure detection
+AU  - Bartels, Jim
+AU  - Gallou, Olympia
+AU  - Ito, Hiroyuki
+AU  - Cook, Matthew
+AU  - Sarnthein, Johannes
+AU  - Indiveri, Giacomo
+AU  - Ghosh, Saptarshi
+PY  - 2025
+JO  - Scientific Reports
+VL  - 15
+IS  - 1
+C7  - 15965
+DO  - 10.1038/s41598-025-99272-6
+UR  - https://doi.org/10.1038/s41598-025-99272-6
+ER  -
+
+TY  - JOUR
+TI  - Chaos-Modulated Spiking Neural Networks for Seizure Detection: A Dynamical Systems Approach to Clinical EEG
+AU  - Jebaraj, Goldwyn Sudhakar
+AU  - Elango, Konguvel
+PY  - 2026
+JO  - IEEE Access
+VL  - 14
+SP  - 57674
+EP  - 57683
+DO  - 10.1109/access.2026.3683071
+UR  - https://doi.org/10.1109/access.2026.3683071
+ER  -
+
+TY  - CONF
+TI  - A New Neuromorphic Computing Approach for Epileptic Seizure Prediction
+AU  - Tian, Fengshi
+AU  - Yang, Jie
+AU  - Zhao, Shiqi
+AU  - Sawan, Mohamad
+PY  - 2021
+T2  - 2021 IEEE International Symposium on Circuits and Systems (ISCAS)
+SP  - 1
+EP  - 5
+DO  - 10.1109/iscas51556.2021.9401560
+UR  - https://doi.org/10.1109/iscas51556.2021.9401560
+ER  -
+
+TY  - JOUR
+TI  - SeizureNet: a model for robust detection of epileptic seizures based on convolutional neural network
+AU  - Zhao, Wei
+AU  - Wang, Wenfeng
+PY  - 2020
+JO  - Cognitive Computation and Systems
+VL  - 2
+IS  - 3
+SP  - 119
+EP  - 124
+DO  - 10.1049/ccs.2020.0011
+UR  - https://doi.org/10.1049/ccs.2020.0011
+ER  -
+
+TY  - JOUR
+TI  - Residual and bidirectional LSTM for epileptic seizure detection
+AU  - Zhao, Wei
+AU  - Wang, Wen-Feng
+AU  - Patnaik, Lalit Mohan
+AU  - Zhang, Bao-Can
+AU  - Weng, Su-Jun
+AU  - Xiao, Shi-Xiao
+AU  - Wei, De-Zhi
+AU  - Zhou, Hai-Feng
+PY  - 2024
+JO  - Frontiers in Computational Neuroscience
+VL  - 18
+C7  - 1415967
+DO  - 10.3389/fncom.2024.1415967
+UR  - https://doi.org/10.3389/fncom.2024.1415967
+ER  -
+
+TY  - JOUR
+TI  - Multi-dimensional hybrid bilinear CNN-LSTM models for epileptic seizure detection and prediction using EEG signals
+AU  - Liu, Shan
+AU  - Wang, Jiang
+AU  - Li, Shanshan
+AU  - Cai, Lihui
+PY  - 2024
+JO  - Journal of Neural Engineering
+VL  - 21
+IS  - 6
+SP  - 066045
+DO  - 10.1088/1741-2552/ada0e5
+UR  - https://doi.org/10.1088/1741-2552/ada0e5
+ER  -
+
+TY  - JOUR
+TI  - Automatic seizure detection based on imaged-EEG signals through fully convolutional networks
+AU  - Gómez, Catalina
+AU  - Arbeláez, Pablo
+AU  - Navarrete, Miguel
+AU  - Alvarado-Rojas, Catalina
+AU  - Le Van Quyen, Michel
+AU  - Valderrama, Mario
+PY  - 2020
+JO  - Scientific Reports
+VL  - 10
+IS  - 1
+C7  - 21833
+DO  - 10.1038/s41598-020-78784-3
+UR  - https://doi.org/10.1038/s41598-020-78784-3
+ER  -
+
+TY  - JOUR
+TI  - Automatic Seizure Detection Using Multi-Input Deep Feature Learning Networks for EEG Signals
+AU  - Sun, Qi
+AU  - Liu, Yuanjian
+AU  - Li, Shuangde
+PY  - 2024
+JO  - Journal of Sensors
+VL  - 2024
+SP  - 1
+EP  - 15
+DO  - 10.1155/2024/8835396
+UR  - https://doi.org/10.1155/2024/8835396
+ER  -
+
+TY  - JOUR
+TI  - Data leakage in deep learning studies of translational EEG
+AU  - Brookshire, Geoffrey
+AU  - Kasper, Jake
+AU  - Blauch, Nicholas M.
+AU  - Wu, Yunan Charles
+AU  - Glatt, Ryan
+AU  - Merrill, David A.
+AU  - Gerrol, Spencer
+AU  - Yoder, Keith J.
+AU  - Quirk, Colin
+AU  - Lucero, Ché
+PY  - 2024
+JO  - Frontiers in Neuroscience
+VL  - 18
+C7  - 1373515
+DO  - 10.3389/fnins.2024.1373515
+UR  - https://doi.org/10.3389/fnins.2024.1373515
+ER  -
+
+TY  - JOUR
+TI  - The neurobench framework for benchmarking neuromorphic computing algorithms and systems
+AU  - Yik, Jason
+AU  - Van den Berghe, Korneel
+AU  - den Blanken, Douwe
+AU  - Bouhadjar, Younes
+AU  - Fabre, Maxime
+AU  - Hueber, Paul
+AU  - Ke, Weijie
+AU  - Khoei, Mina A.
+AU  - Kleyko, Denis
+AU  - Pacik-Nelson, Noah
+AU  - Pierro, Alessandro
+AU  - Stratmann, Philipp
+AU  - Sun, Pao-Sheng Vincent
+AU  - Tang, Guangzhi
+AU  - Wang, Shenqi
+AU  - Zhou, Biyan
+AU  - Ahmed, Soikat Hasan
+AU  - Vathakkattil Joseph, George
+AU  - Leto, Benedetto
+AU  - Micheli, Aurora
+AU  - Mishra, Anurag Kumar
+AU  - Lenz, Gregor
+AU  - Sun, Tao
+AU  - Ahmed, Zergham
+AU  - Akl, Mahmoud
+AU  - Anderson, Brian
+AU  - Andreou, Andreas G.
+AU  - Bartolozzi, Chiara
+AU  - Basu, Arindam
+AU  - Bogdan, Petrut
+AU  - Bohte, Sander
+AU  - Buckley, Sonia
+AU  - Cauwenberghs, Gert
+AU  - Chicca, Elisabetta
+AU  - Corradi, Federico
+AU  - de Croon, Guido
+AU  - Danielescu, Andreea
+AU  - Daram, Anurag
+AU  - Davies, Mike
+AU  - Demirag, Yigit
+AU  - Eshraghian, Jason
+AU  - Fischer, Tobias
+AU  - Forest, Jeremy
+AU  - Fra, Vittorio
+AU  - Furber, Steve
+AU  - Furlong, P. Michael
+AU  - Gilpin, William
+AU  - Gilra, Aditya
+AU  - Gonzalez, Hector A.
+AU  - Indiveri, Giacomo
+AU  - Joshi, Siddharth
+AU  - Karia, Vedant
+AU  - Khacef, Lyes
+AU  - Knight, James C.
+AU  - Kriener, Laura
+AU  - Kubendran, Rajkumar
+AU  - Kudithipudi, Dhireesha
+AU  - Liu, Shih-Chii
+AU  - Liu, Yao-Hong
+AU  - Ma, Haoyuan
+AU  - Manohar, Rajit
+AU  - Margarit-Taulé, Josep Maria
+AU  - Mayr, Christian
+AU  - Michmizos, Konstantinos
+AU  - Muir, Dylan R.
+AU  - Neftci, Emre
+AU  - Nowotny, Thomas
+AU  - Ottati, Fabrizio
+AU  - Ozcelikkale, Ayca
+AU  - Panda, Priyadarshini
+AU  - Park, Jongkil
+AU  - Payvand, Melika
+AU  - Pehle, Christian
+AU  - Petrovici, Mihai A.
+AU  - Posch, Christoph
+AU  - Renner, Alpha
+AU  - Sandamirskaya, Yulia
+AU  - Schaefer, Clemens J. S.
+AU  - van Schaik, André
+AU  - Schemmel, Johannes
+AU  - Schmidgall, Samuel
+AU  - Schuman, Catherine
+AU  - Seo, Jae-sun
+AU  - Sheik, Sadique
+AU  - Shrestha, Sumit Bam
+AU  - Sifalakis, Manolis
+AU  - Sironi, Amos
+AU  - Stewart, Kenneth
+AU  - Stewart, Matthew
+AU  - Stewart, Terrence C.
+AU  - Timcheck, Jonathan
+AU  - Tömen, Nergis
+AU  - Urgese, Gianvito
+AU  - Verhelst, Marian
+AU  - Vineyard, Craig M.
+AU  - Vogginger, Bernhard
+AU  - Yousefzadeh, Amirreza
+AU  - Zohora, Fatima Tuz
+AU  - Frenkel, Charlotte
+AU  - Reddi, Vijay Janapa
+PY  - 2025
+JO  - Nature Communications
+VL  - 16
+IS  - 1
+C7  - 1545
+DO  - 10.1038/s41467-025-56739-4
+UR  - https://doi.org/10.1038/s41467-025-56739-4
+ER  -
+
+TY  - JOUR
+TI  - VTSNN: a virtual temporal spiking neural network
+AU  - Qiu, Xue-Rui
+AU  - Wang, Zhao-Rui
+AU  - Luan, Zheng
+AU  - Zhu, Rui-Jie
+AU  - Wu, Xiao
+AU  - Zhang, Ma-Lu
+AU  - Deng, Liang-Jian
+PY  - 2023
+JO  - Frontiers in Neuroscience
+VL  - 17
+C7  - 1091097
+DO  - 10.3389/fnins.2023.1091097
+UR  - https://doi.org/10.3389/fnins.2023.1091097
+ER  -
+
+TY  - JOUR
+TI  - Surrogate Gradient Learning in Spiking Neural Networks: Bringing the Power of Gradient-Based Optimization to Spiking Neural Networks
+AU  - Neftci, Emre O.
+AU  - Mostafa, Hesham
+AU  - Zenke, Friedemann
+PY  - 2019
+JO  - IEEE Signal Processing Magazine
+VL  - 36
+IS  - 6
+SP  - 51
+EP  - 63
+DO  - 10.1109/msp.2019.2931595
+UR  - https://doi.org/10.1109/msp.2019.2931595
+ER  -
+
+TY  - JOUR
+TI  - Training Spiking Neural Networks Using Lessons From Deep Learning
+AU  - Eshraghian, Jason K.
+AU  - Ward, Max
+AU  - Neftci, Emre O.
+AU  - Wang, Xinxin
+AU  - Lenz, Gregor
+AU  - Dwivedi, Girish
+AU  - Bennamoun, Mohammed
+AU  - Jeong, Doo Seok
+AU  - Lu, Wei D.
+PY  - 2023
+JO  - Proceedings of the IEEE
+VL  - 111
+IS  - 9
+SP  - 1016
+EP  - 1054
+DO  - 10.1109/jproc.2023.3308088
+UR  - https://doi.org/10.1109/jproc.2023.3308088
+ER  -
+
+TY  - JOUR
+TI  - Advancing spatio-temporal processing through adaptation in spiking neural networks
+AU  - Baronig, Maximilian
+AU  - Ferrand, Romain
+AU  - Sabathiel, Silvester
+AU  - Legenstein, Robert
+PY  - 2025
+JO  - Nature Communications
+VL  - 16
+IS  - 1
+C7  - 5776
+DO  - 10.1038/s41467-025-60878-z
+UR  - https://doi.org/10.1038/s41467-025-60878-z
+ER  -
+
+TY  - JOUR
+TI  - Indications of nonlinear deterministic and finite-dimensional structures in time series of brain electrical activity: Dependence on recording region and brain state
+AU  - Andrzejak, Ralph G.
+AU  - Lehnertz, Klaus
+AU  - Mormann, Florian
+AU  - Rieke, Christoph
+AU  - David, Peter
+AU  - Elger, Christian E.
+PY  - 2001
+JO  - Physical Review E
+VL  - 64
+IS  - 6
+C7  - 061907
+DO  - 10.1103/physreve.64.061907
+UR  - https://doi.org/10.1103/physreve.64.061907
+ER  -
+
+TY  - CONF
+TI  - 1.1 Computing's energy problem (and what we can do about it)
+AU  - Horowitz, Mark
+PY  - 2014
+T2  - 2014 IEEE International Solid-State Circuits Conference Digest of Technical Papers (ISSCC)
+SP  - 10
+EP  - 14
+DO  - 10.1109/isscc.2014.6757323
+UR  - https://doi.org/10.1109/isscc.2014.6757323
+ER  -

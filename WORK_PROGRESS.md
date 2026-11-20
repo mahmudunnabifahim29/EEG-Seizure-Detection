@@ -1,11 +1,27 @@
 # Work progress
 
-Updated 2026-11-21 (Asia/Dhaka).
+Updated 2026-11-21 (Asia/Dhaka). Update this file when an experiment, data source, or thesis milestone changes.
 
 | Guide milestone | State | Evidence |
 |---|---|---|
-| Environment and literature | Under verification | Python 3.11 environment, dependency lock and 20-source literature notes |
-| Bonn dataset and preprocessing | Verified | 500 raw files, 11,500 windows, disjoint file IDs in the three splits |
-| Baselines and ablations | Trained | SVM baseline, three CNN seeds and 18 SNN training runs |
-| Held-out evaluation and figures | In progress | Validation-selected configuration recorded. The previous command stopped before writing final CSVs. |
-| Thesis preparation and reproducibility | In progress | Experiment plan and pipeline available |
+| Environment | Complete | Python 3.11.18, 44 pinned packages, successful PyTorch/snnTorch smoke checks on CPU and Apple MPS |
+| Day 1 · Literature and design | Complete | Twenty primary-source study notes, 22 Zotero-ready references including the dataset and energy sources, three hypotheses, and the experiment plan |
+| Day 2 · Bonn data | Complete | 500 checksum-verified originals, 500 disjoint recording assignments, 11,500 normalized windows, training-only raw EEG plot |
+| Day 3 · Baselines and encoding | Complete | Band-power SVM and matched two-layer CNN, with signed rate and delta encoders |
+| Day 4 · Main experiments | Complete | Three CNN seeds and 18 SNN training runs across both encoders and T=5, 10, and 20. Validation selected delta at five steps. |
+| Day 5 · Evaluation and figures | Complete | Frozen test evaluation for all models, 39,675 window predictions, per-layer arithmetic estimates, and five 300 dpi figures. Metrics checked against the window predictions. |
+| Day 6 · Thesis preparation | Author draft pending | Results interpretation, section checklist, and 15 viva rehearsal topics in `paper/` |
+| Day 7 · Reproducibility and review | Technical replay complete | Fresh clone installed the 44 locked dependencies, fetched Bonn, and regenerated the split manifest, result CSVs and figures byte for byte |
+
+## Recorded decisions
+
+- Bonn is the benchmark specified for the seven-day study. CHB-MIT is an optional extension in the guide.
+- The CNN's initial unweighted training collapsed to the majority class. Both neural models then used weights computed from the training split and were trained on the same Apple GPU before final evaluation.
+- The full held-out split produced CNN F1 0.7816 and selected SNN F1 0.3713. Mean estimated synaptic arithmetic was 153.57 nJ/window and 6.24 nJ/window, respectively. The accuracy-matching hypothesis was unsupported.
+- The low-cost SNN seed that predicted every window as non-seizure contributes to the average. See [results and viva notes](paper/results-and-viva-notes.md).
+
+## Cleanup and remaining thesis work
+
+Removed 898.3 MiB of package cache, project Python bytecode, and the disposable verification clone. Rechecked the installed runtime and all five local Bonn sets afterward. Raw data, prepared splits, logs, figures, and checkpoints remain available.
+
+The guide assigns first-draft authorship to the student. Manuscript citation checks, any institutional similarity check, and supervisor review follow that draft. Public release, preprint submission, and CHB-MIT validation are later activities. Individual literature entries identify results supported by the primary abstract.
