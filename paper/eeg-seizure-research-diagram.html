@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Three EEG datasets, patient-separated seizure detection, bidirectional transfer, and a matched spiking arithmetic audit.">
+<title>EEG seizure detection across datasets</title>
+<style>
+  :root {
+    color-scheme: light;
+    --background: #eef2ef;
+    --white: #fffefa;
+    --ink: #172e35;
+    --muted: #435e64;
+    --line: #d3ded9;
+    --green: #086654;
+    --pale: #e8f5ec;
+    --gold: #8a471e;
+    --sand: #faf0e1;
+    --navy: #112f37;
+    --font: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--background); }
+  body { margin: 0; color: var(--ink); font: 15px/1.46 var(--font); }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1, h2, h3 { line-height: 1.12; }
+  h1 { font-size: clamp(34px, 5.2vw, 56px); letter-spacing: -.046em; }
+  h2 { font-size: 29px; letter-spacing: -.032em; }
+  h3 { font-size: 17px; letter-spacing: -.012em; }
+  a { color: var(--green); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .small { font-size: 13px; color: var(--muted); }
+  .numeric { font-variant-numeric: tabular-nums; }
+  .nav, main { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+  .nav { display: flex; justify-content: space-between; gap: 8px 16px; align-items: center; padding: 13px 0; font-size: 13px; flex-wrap: wrap; }
+  .nav div { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+  .nav a { text-decoration: none; }
+  .nav a:hover { text-decoration: underline; }
+  .nav .pdf { background: var(--navy); color: white; padding: 7px 12px; border-radius: 5px; font-weight: 700; }
+  .sheet { margin-bottom: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); padding: 30px 35px 32px; }
+  .hero { color: white; background: var(--navy); border-left: 6px solid #75c8a0; border-radius: 9px; padding: 23px 28px 24px; }
+  .hero p { color: #d9ede5; margin-top: 9px; max-width: 80ch; font-size: 16px; }
+  .section { margin-top: 20px; }
+  .section > h2, .section > h3 { margin-bottom: 9px; }
+  .group { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card { border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 7px; padding: 10px 13px; background: #f6faf5; }
+  .card .metric { color: var(--green); font-size: 23px; font-weight: 700; display: block; letter-spacing: -.025em; margin: 2px 0; }
+  .card p { color: var(--muted); font-size: 13px; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 17px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flow li { position: relative; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; }
+  .flow li:not(:last-child)::after { content: "→"; color: var(--green); position: absolute; right: -17px; top: 39%; font-weight: 700; }
+  .flow strong { display: block; margin-bottom: 2px; font-size: 14px; }
+  .flow span { color: var(--muted); font-size: 12.5px; line-height: 1.35; display: block; }
+  .callout { margin-top: 14px; padding: 9px 12px; background: var(--pale); border-left: 3px solid var(--green); border-radius: 5px; color: var(--ink); font-size: 13px; }
+  .callout.caution { background: var(--sand); border-left-color: var(--gold); }
+  .links { margin-top: 7px; font-size: 12px; color: var(--muted); }
+  .top p { margin-top: 5px; }
+  .view-switch { display: none; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .view-switch.available { display: flex; }
+  .view-switch button { border: 1px solid var(--line); background: white; color: var(--ink); border-radius: 5px; padding: 6px 10px; font: 700 12px var(--font); cursor: pointer; }
+  .view-switch button[aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
+  .matrix { margin-top: 13px; }
+  .matrix[hidden] { display: none; }
+  .matrix h3 { margin-bottom: 5px; }
+  .matrix-table, .head-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .matrix-table { table-layout: fixed; }
+  .matrix-table th, .matrix-table td, .head-table th, .head-table td { border-bottom: 1px solid var(--line); padding: 6px 9px; text-align: left; }
+  .matrix-table thead th, .head-table thead th { color: var(--muted); background: #edf5ef; font-size: 12px; }
+  .matrix-table th:first-child { width: 31%; }
+  .matrix-table tbody th { font-weight: 650; }
+  .matrix-table td { font-variant-numeric: tabular-nums; }
+  .matrix-table td strong { color: var(--green); font-weight: 700; }
+  .matrix-table td span { color: var(--muted); }
+  .seizure-bar { display: block; height: 4px; margin-top: 3px; border-radius: 2px; background: var(--line); }
+  .seizure-bar i { display: block; height: 4px; border-radius: 2px; background: var(--green); }
+  .matrix-table .model-snn { background: #f6faf5; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .limit { border: 1px solid var(--line); border-radius: 7px; background: #f6faf5; padding: 9px 11px; }
+  .limit p { margin-top: 3px; color: var(--muted); font-size: 12.5px; }
+  .sources { margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  .sources p, .workspace-links { margin-top: 4px; }
+  .print-reference { display: none; }
+  @media screen and (max-width: 750px) {
+    .nav, main { width: calc(100% - 24px); }
+    .sheet { padding: 16px; }
+    .hero { padding: 17px 15px; }
+    .hero p { font-size: 14px; }
+    .group { grid-template-columns: minmax(0, 1fr); }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow li:nth-child(2)::after { content: none; }
+  }
+  @media screen and (max-width: 485px) {
+    h2 { font-size: 25px; }
+    .sheet { padding: 12px; }
+    .nav div { gap: 8px 10px; }
+    .flow, .two { grid-template-columns: minmax(0, 1fr); }
+    .flow { gap: 12px; }
+    .flow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -14px; right: 49%; font-size: 12px; }
+    .matrix-table th:first-child { width: 35%; }
+    .matrix-table th, .matrix-table td, .head-table th, .head-table td { padding: 6px 4px; font-size: 11px; overflow-wrap: anywhere; }
+    .matrix-table td span { white-space: nowrap; }
+  }
+  @page { size: A4 landscape; margin: 11mm 13mm; }
+  @media print {
+    html, .sheet { background: white; }
+    body { font-size: 14px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .nav, .view-switch, .view-switch.available, .workspace-links { display: none; }
+    .print-reference { display: block; }
+    main { width: auto; }
+    .sheet { border: 0; border-radius: 0; padding: 0; margin: 0; }
+    .sheet + .sheet { break-before: page; }
+    h1 { font-size: 42px; }
+    h2 { font-size: 26px; }
+    .hero { padding: 18px 21px; }
+    .hero p { font-size: 15px; }
+    .section { margin-top: 16px; }
+    .matrix[hidden] { display: block; }
+    .group, .flow, .matrix, .two, .callout, .sources { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Research brief navigation">
+  <strong>EEG seizure research</strong>
+  <div>
+    <a href="#datasets">Datasets</a>
+    <a href="#results">Performance</a>
+    <a href="#matched">Energy audit</a>
+    <a class="pdf" href="eeg-seizure-research-diagram.pdf">Open PDF</a>
+  </div>
+</nav>
+<main>
+  <section class="sheet" id="datasets" aria-labelledby="title">
+    <header class="hero">
+      <h1 id="title">EEG seizure detection across datasets</h1>
+      <p>Can seizure detectors recognize events in patients and recording settings they have never seen? Bonn supports a feature-matched energy audit. CHB-MIT and Siena test generalization on scalp EEG.</p>
+    </header>
+    <section class="section" aria-labelledby="cohort-title">
+      <h2 id="cohort-title">Three sources, two kinds of evidence</h2>
+      <div class="group">
+        <article class="card">
+          <h3>Bonn</h3>
+          <span class="metric numeric">500 files</span>
+          <p>Curated scalp and intracranial EEG segments. Recording-file splits support a controlled comparison. Patient mappings are unavailable.</p>
+        </article>
+        <article class="card"><h3>CHB-MIT</h3><span class="metric numeric">23 patients</span><p>Boston pediatric epilepsy monitoring cohort. 6,900 windows and 23 annotated seizures in 7.67 hours of selected recordings.</p></article>
+        <article class="card"><h3>Siena</h3><span class="metric numeric">14 patients</span><p>Adult epilepsy monitoring cohort in Siena. 4,200 windows and 14 annotated seizures in 4.67 hours of selected recordings.</p></article>
+      </div>
+      <p class="links"><a href="https://doi.org/10.1103/PhysRevE.64.061907">Bonn study</a> · <a href="https://doi.org/10.13026/C2K01R">CHB-MIT source</a> · <a href="https://doi.org/10.13026/5d4a-j060">Siena source</a></p>
+    </section>
+    <section class="section" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">How the scalp EEG test works</h2>
+      <ol class="flow" role="list">
+        <li><strong>Sample by patient</strong><span>One annotated 20-minute excerpt per patient. Keep each excerpt’s full background.</span></li>
+        <li><strong>Harmonize the EEG</strong><span>Eight common bipolar channels at 128 Hz. Calculate spectral and temporal features in 4-second windows.</span></li>
+        <li><strong>Fit and calibrate</strong><span>Compare logistic regression, boosting, and equally sized dense and spiking heads.</span></li>
+        <li><strong>Test held-out patients</strong><span>Test inside each dataset and in both transfer directions. Count seizures and false alerts.</span></li>
+      </ol>
+    </section>
+    <aside class="callout caution"><strong>Why accuracy can mislead.</strong> Always predicting seizure-free achieves 94.8% window accuracy on CHB-MIT and 94.5% on Siena. It detects zero seizures.</aside>
+    <aside class="callout"><strong>Transfer changed the alarm burden.</strong> Siena-trained boosting detected 18/23 CHB-MIT seizures at 84.31 false alerts per background hour. CHB-MIT-trained spectral logistic detected 5/14 Siena seizures at 1.81 false alerts per hour.</aside>
+  </section>
+
+  <section class="sheet" id="results" aria-labelledby="results-title">
+    <header class="top">
+      <h2 id="results-title">Seizures detected and false alerts</h2>
+      <p class="small">Bars show the share of annotated seizures detected. Each result includes false alerts per background hour. During transfer, each detector and its threshold are fit and selected on the source dataset.</p>
+    </header>
+    <div class="view-switch" aria-label="Display result panels">
+      <button type="button" data-view="all" aria-pressed="true">Both evaluations</button>
+      <button type="button" data-view="within" aria-pressed="false">Within each dataset</button>
+      <button type="button" data-view="transfer" aria-pressed="false">Across datasets</button>
+    </div>
+    <section class="matrix" data-panel="within" aria-labelledby="within-title">
+<h3 id="within-title">Held-out patients within each dataset</h3>
+<table class="matrix-table"><thead><tr><th scope="col">Detector</th>
+<th scope="col">CHB-MIT</th>
+<th scope="col">Siena</th>
+</tr></thead><tbody>
+<tr><th scope="row">Spectral logistic</th>
+<td><strong>0/23</strong> <span>· 1.10 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:0.00%"></i></span></td>
+<td><strong>1/14</strong> <span>· 0.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:7.14%"></i></span></td>
+</tr>
+<tr><th scope="row">Spectral–temporal boosting</th>
+<td><strong>2/23</strong> <span>· 0.83 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:8.70%"></i></span></td>
+<td><strong>6/14</strong> <span>· 2.95 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:42.86%"></i></span></td>
+</tr>
+<tr><th scope="row">Dense head</th>
+<td><strong>3/23</strong> <span>· 1.65 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:13.04%"></i></span></td>
+<td><strong>0/14</strong> <span>· 0.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:0.00%"></i></span></td>
+</tr>
+<tr class="model-snn"><th scope="row">Spiking head</th>
+<td><strong>6/23</strong> <span>· 2.34 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:26.09%"></i></span></td>
+<td><strong>1/14</strong> <span>· 1.13 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:7.14%"></i></span></td>
+</tr>
+</tbody></table></section>
+    <section class="matrix" data-panel="transfer" aria-labelledby="transfer-title">
+<h3 id="transfer-title">A whole dataset held out</h3>
+<table class="matrix-table"><thead><tr><th scope="col">Detector</th>
+<th scope="col">Train Siena → test CHB-MIT</th>
+<th scope="col">Train CHB-MIT → test Siena</th>
+</tr></thead><tbody>
+<tr><th scope="row">Spectral logistic</th>
+<td><strong>0/23</strong> <span>· 0.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:0.00%"></i></span></td>
+<td><strong>5/14</strong> <span>· 1.81 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:35.71%"></i></span></td>
+</tr>
+<tr><th scope="row">Spectral–temporal boosting</th>
+<td><strong>18/23</strong> <span>· 84.31 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:78.26%"></i></span></td>
+<td><strong>0/14</strong> <span>· 0.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:0.00%"></i></span></td>
+</tr>
+<tr><th scope="row">Dense head</th>
+<td><strong>17/23</strong> <span>· 48.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:73.91%"></i></span></td>
+<td><strong>3/14</strong> <span>· 0.45 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:21.43%"></i></span></td>
+</tr>
+<tr class="model-snn"><th scope="row">Spiking head</th>
+<td><strong>0/23</strong> <span>· 0.00 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:0.00%"></i></span></td>
+<td><strong>3/14</strong> <span>· 1.13 alerts/h</span><span class="seizure-bar" aria-hidden="true"><i style="width:21.43%"></i></span></td>
+</tr>
+</tbody></table></section>
+    <aside class="callout caution"><strong>How to read an alert.</strong> An alert fires at the end of the first flagged window in a run. Its timestamp must fall inside the annotated seizure to detect it. Rates describe retrospective, seizure-enriched excerpts.</aside>
+    <p class="callout"><strong>Exploratory pooled training.</strong> Adding the other dataset to training moved CHB-MIT dense detection from 3/23 to 7/23 and false alerts from 1.65 to 2.89/h. Siena boosting detected fewer events (6/14 to 4/14) as false alerts declined (2.95 to 1.81/h).</p>
+    <p class="links workspace-links"><a href="../results/external/summary.csv">Full metrics and patient-bootstrap intervals</a> · <a href="../results/external/patient-metrics.csv">Patient-level metrics</a> · <a href="external-benchmark.md">Methods and results</a></p>
+    <p class="links print-reference">Project evidence · results/external/summary.csv · results/external/patient-metrics.csv · paper/external-benchmark.md</p>
+  </section>
+
+  <section class="sheet" id="matched" aria-labelledby="matched-title">
+    <header class="top">
+      <h2 id="matched-title">What changes when the model heads are matched?</h2>
+      <p class="small">All three Bonn heads use 21 shared features and 1,538 parameters. Five recording-grouped folds on 425 development files and three paired seeds leave the original test split out of this comparison.</p>
+    </header>
+    <section class="section" aria-labelledby="head-title">
+      <h3 id="head-title">Matched Bonn head comparison</h3>
+      <table class="head-table numeric">
+        <thead><tr><th scope="col">Model head</th><th scope="col">Mean seizure F1</th><th scope="col">Modeled nJ per window</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Dense</th><td>0.9293</td><td>6.77</td></tr>
+          <tr><th scope="row">Quantized-input dense</th><td>0.9254</td><td>6.77</td></tr>
+          <tr><th scope="row">Hybrid spiking</th><td>0.9277</td><td>4.15</td></tr>
+        </tbody>
+      </table>
+      <aside class="callout"><strong>38.7% lower modeled head arithmetic for the SNN.</strong> The paired seizure F1 difference was −0.0016, with a 95% recording-bootstrap interval from −0.0073 to +0.0042. The energy model covers synaptic arithmetic and excludes preprocessing, encoding, neuron state, and memory.</aside>
+    </section>
+    <section class="section" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What would strengthen the result</h2>
+      <div class="two">
+        <article class="limit"><h3>Recordings without selected seizures</h3><p>Score full continuous records with long background periods and patients who have zero annotated events during monitoring.</p></article>
+        <article class="limit"><h3>A frozen detector on another site</h3><p>Preserve the preprocessing, model and alarm threshold. Compare against strong classical baselines and report patient-level uncertainty.</p></article>
+        <article class="limit"><h3>Measured end-to-end energy</h3><p>Compare detection and alarm burden at the same operating point, with measured energy and latency on target hardware.</p></article>
+        <article class="limit"><h3>Comparable event scoring</h3><p>Apply the published SzCORE protocol to full records. This study uses a strictly timed alert rule without event tolerances.</p></article>
+      </div>
+    </section>
+    <footer class="sources">
+      <p><a href="https://doi.org/10.1111/epi.18113">SzCORE evaluation framework</a> · <a href="https://doi.org/10.1109/ISSCC.2014.6757323">45 nm arithmetic assumptions</a> · <a href="https://doi.org/10.1038/s41467-025-56739-4">NeuroBench measurement framework</a></p>
+      <p class="workspace-links"><a href="external-benchmark.md">Full scalp benchmark and replay</a> · <a href="../results/bonn-head-comparison/README.md">Matched Bonn analysis</a></p>
+      <p class="print-reference">Project evidence · paper/external-benchmark.md · results/bonn-head-comparison/README.md</p>
+    </footer>
+  </section>
+</main>
+<script>
+  const switcher = document.querySelector(".view-switch");
+  const buttons = Array.from(switcher.querySelectorAll("button"));
+  const panels = Array.from(document.querySelectorAll("[data-panel]"));
+  switcher.classList.add("available");
+  switcher.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-view]");
+    if (!button) return;
+    for (const candidate of buttons) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+    for (const panel of panels) {
+      panel.hidden = button.dataset.view !== "all" && button.dataset.view !== panel.dataset.panel;
+    }
+  });
+</script>
+</body>
+</html>

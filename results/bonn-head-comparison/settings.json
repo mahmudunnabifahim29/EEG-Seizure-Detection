@@ -1,0 +1,21 @@
+{
+  "samples_per_second": 173.61,
+  "steps": 12,
+  "hidden_units": 64,
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "batch_size": 256,
+  "epochs": 45,
+  "learning_rate": 0.002,
+  "folds": 5,
+  "fold_seed": 571,
+  "scored_scope": "Bonn train and validation only",
+  "checkpoints": "fixed final epoch",
+  "decision": "argmax",
+  "feature_count": 21,
+  "device": "cpu",
+  "threads_per_run": 1
+}

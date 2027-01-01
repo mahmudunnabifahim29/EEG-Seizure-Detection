@@ -1,0 +1,1122 @@
+{
+  "dataset": "https://physionet.org/content/chbmit/1.0.0/",
+  "download_base": "https://physionet-open.s3.amazonaws.com/chbmit/1.0.0/",
+  "source_metadata_sha256": {
+    "RECORDS-WITH-SEIZURES": "eadf7ef26246132b8708c2b4571e05cc0112d791e6b4eba2718bba0875ca5fad",
+    "chb01/chb01-summary.txt": "77e86183845192d147c88a9bb4263c2b4a32e936c6236029770f86ca2ea023db",
+    "chb02/chb02-summary.txt": "a4a84999f666652479bc0340d49c98f9c018a53b155e3164500f035dc35b025a",
+    "chb03/chb03-summary.txt": "8d74eb131a96959c7b2aec82215d232dc26c3012c4d98c2a1c5f5dac520f52b4",
+    "chb04/chb04-summary.txt": "5b4d79d2b50bb5dd4e9eb947d50bb797c3e066471d1bbc2a0f66dac1564a007d",
+    "chb05/chb05-summary.txt": "6f8c1724c71aaee20523d138129c4f4366ed1f9bb7f220b146fc503661b6a3b4",
+    "chb06/chb06-summary.txt": "87ec0c8cb06d61154634bbcf900f2e525e83778ea9bc4e7a2b3143e27bbfe019",
+    "chb07/chb07-summary.txt": "9a6136f392dc7c53fc1da6ed03aa7a096e6b836801f34eef91a0c963313179e2",
+    "chb08/chb08-summary.txt": "d409ff3a74cb0b85310bd2f4428110e991d9e70969cf4ae8cc41de1671a3bd10",
+    "chb09/chb09-summary.txt": "1ac673eacfa9d2fabb4f065aaed69ca79ca558c662e931383e0b4a39104d31b7",
+    "chb10/chb10-summary.txt": "f63fbc9359c894a81f92ed126f0b813eb3cfc279f9a17b068ed3680abc575353",
+    "chb11/chb11-summary.txt": "364cda908c4bafa6a41128afcd8283110fe00d147c5ce220c1edd228339e5739",
+    "chb12/chb12-summary.txt": "92666e980cf2e72e9c43e4e8ef402183fbb823c25bd2dc5dfdd795cea5bc9124",
+    "chb13/chb13-summary.txt": "0ba2fec8080ed8954691b50c5a547c3cc1b1dcfd2d69f1781daccbc51b6afc4d",
+    "chb14/chb14-summary.txt": "7204b5600917e64038a7a0999b407c6af9cfe14b6ea93551b4ca5a1915d58b5c",
+    "chb15/chb15-summary.txt": "9292222c0ee6dc2eef99e9308859de4e0cdeca3cdf06fd5db354718398cc9045",
+    "chb16/chb16-summary.txt": "8dc08a551104f380bcf3aa9a7421f89035e397596426f1c15dc36adf3e54af0a",
+    "chb17/chb17-summary.txt": "adc698ad22b85759ee35b72ec41eb6520e1bdad240cc6e4ab0a1b6d8471446f7",
+    "chb18/chb18-summary.txt": "bc3b1c550390caa8c4d580e7cbb1ecc578d6b6c4cef16a78b6db9972982db5a2",
+    "chb19/chb19-summary.txt": "4031298414c96583d42e9b4d5e0edeb7d0fc3026a0a86ed145a895ebcb4310e5",
+    "chb20/chb20-summary.txt": "5ec09dd6b1bc1bc9a7530593e94dcc7a950d239e331e612ac8438eb9ce9a5499",
+    "chb22/chb22-summary.txt": "b4e91ab5c493c749eaa29acdc10956c3dbec108245b1cff8e22e38fd54b7408b",
+    "chb23/chb23-summary.txt": "7be34387af3ee529e38d14e953bb8749adbf1e40bf1fc10eb2c5f21c2484bbdb",
+    "chb24/chb24-summary.txt": "359b083a8234bccb516610a1a183c1b964a1ca5e685e41a0407271b755b28a8c"
+  },
+  "candidate_cases": [
+    "chb01",
+    "chb02",
+    "chb03",
+    "chb04",
+    "chb05",
+    "chb06",
+    "chb07",
+    "chb08",
+    "chb09",
+    "chb10",
+    "chb11",
+    "chb12",
+    "chb13",
+    "chb14",
+    "chb15",
+    "chb16",
+    "chb17",
+    "chb18",
+    "chb19",
+    "chb20",
+    "chb22",
+    "chb23",
+    "chb24"
+  ],
+  "candidate_selection": "First lexically sorted EDF listed as seizure-positive in both source texts with the common montage and both window classes",
+  "case_24": "Later addition with no demographics in PhysioNet SUBJECT-INFO",
+  "skipped_cases": {
+    "chb21": "PhysioNet identifies this case as a later visit by the chb01 participant"
+  },
+  "rejected_recordings_before_selection": {},
+  "source_index_only": [
+    "chb07/chb07_18.edf"
+  ],
+  "source_summary_only": [
+    "chb07/chb07_19.edf"
+  ],
+  "channels": [
+    "FP1-F7",
+    "F7-T7",
+    "T7-P7",
+    "P7-O1",
+    "FP2-F8",
+    "F8-T8",
+    "T8-P8",
+    "P8-O2"
+  ],
+  "channel_selection": "First direct channel match, then reversed channel with sign inversion. T3/T4/T5/T6 are aliases for T7/T8/P7/P8.",
+  "unit": "microvolt",
+  "source_hz": 256,
+  "output_hz": 128,
+  "resampling": "Continuous excerpt, scipy.signal.resample_poly, default Kaiser anti-alias filter and line padding",
+  "window_seconds": 4,
+  "target_excerpt_seconds": 1200,
+  "excerpt_start": "First annotated onset minus 600 seconds, floor to 4 seconds, clamp to fit full windows in the EDF",
+  "window_target": "1 if the midpoint is inside any annotated interval [onset, offset), else 0",
+  "event_coordinates": "Seconds from original EDF start, clipped to the retained excerpt",
+  "patient_count": 23,
+  "recording_count": 23,
+  "event_count": 23,
+  "window_count": 6900,
+  "positive_windows": 358,
+  "recordings": [
+    {
+      "path": "chb01/chb01_03.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "68f56463e367994cbaee80913a5172aeeb32e60a3c6e19456435275e34223f8d",
+      "edf_excerpt_records_sha256": "ebd1b1db75980786fe05175e4dd8c6f4889417d76fe3c4f61fd254f009325c48",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2996,
+          3036
+        ]
+      ],
+      "positive_windows": 10,
+      "total_windows": 300
+    },
+    {
+      "path": "chb02/chb02_16+.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "cb89e86eae9d04b15decf8e537cadd835d6202bcb72e00539b0c8b9ca14bf93c",
+      "edf_excerpt_records_sha256": "0384287135f8cab150688d1740ab543ac5297f0f32d8baae81087b4b3552945d",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2972,
+          3053
+        ]
+      ],
+      "positive_windows": 20,
+      "total_windows": 300
+    },
+    {
+      "path": "chb03/chb03_01.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "05837e81aee21708f9084ccff5194826cbe210e94b3b4bda1cfcaf80c678db99",
+      "edf_excerpt_records_sha256": "9deb26ec15800dc4483ec7d6ae0c82a6f75f00aa04e4ebc423b19476d4897f92",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          362,
+          414
+        ]
+      ],
+      "positive_windows": 13,
+      "total_windows": 300
+    },
+    {
+      "path": "chb04/chb04_05.edf",
+      "edf_duration_seconds": 9536.0,
+      "edf_header_sha256": "85839063d114be8359a4383ad65ad5657750a06e8687ce319629a78d4323f464",
+      "edf_excerpt_records_sha256": "f3e496e1531e3db98ca5afce51ce9d6ce1ee4fef37d9ace1eef7e66e65e92d08",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          7804,
+          7853
+        ]
+      ],
+      "positive_windows": 12,
+      "total_windows": 300
+    },
+    {
+      "path": "chb05/chb05_06.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "5b1a35f865de02da5da20511bf011460da2378812805dfff858febf31dd19445",
+      "edf_excerpt_records_sha256": "6f5bc2d453baa402e55bb872b4cebb5863840f7cfc0a61743391ce892c702846",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          417,
+          532
+        ]
+      ],
+      "positive_windows": 29,
+      "total_windows": 300
+    },
+    {
+      "path": "chb06/chb06_01.edf",
+      "edf_duration_seconds": 14427.0,
+      "edf_header_sha256": "05b3dd6c8f0d9c77ee739ca85f5958044d7de296f6bfdd7910de77cab8c5e048",
+      "edf_excerpt_records_sha256": "a5954f92c9964d133d604343ead06c371189b49a6cc40b3b8efc24bf60497952",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          1724,
+          1738
+        ],
+        [
+          7461,
+          7476
+        ],
+        [
+          13525,
+          13540
+        ]
+      ],
+      "positive_windows": 3,
+      "total_windows": 300
+    },
+    {
+      "path": "chb07/chb07_12.edf",
+      "edf_duration_seconds": 14400.0,
+      "edf_header_sha256": "a54376e5be201359b1473c6a6b5341a033ad3b6e55742248fa1f9982b2bb97bc",
+      "edf_excerpt_records_sha256": "d171ddf93d8009856eaa9e65a066650cf2fc4fdeeecb9c09c97f0ba0d66cfe41",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          4920,
+          5006
+        ]
+      ],
+      "positive_windows": 21,
+      "total_windows": 300
+    },
+    {
+      "path": "chb08/chb08_02.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "576f1dc25908ab63fd51b357dc4a4ecad48bcfa6344bbc28a99d5ff7b52e8dcf",
+      "edf_excerpt_records_sha256": "5c267fca4b11c4dac1ff767ba3a9827c5695f36bee09dd0c8a398e58e50a4a0d",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2670,
+          2841
+        ]
+      ],
+      "positive_windows": 43,
+      "total_windows": 300
+    },
+    {
+      "path": "chb09/chb09_06.edf",
+      "edf_duration_seconds": 14399.0,
+      "edf_header_sha256": "82970cacd725bfdae6e868f608f09dae59ef2b467bc58b2b6f81016dfa65576a",
+      "edf_excerpt_records_sha256": "d1ffe0fe73424270b54b0894b23118e12970d615738cf7256651b59f6b978f54",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          12231,
+          12295
+        ]
+      ],
+      "positive_windows": 16,
+      "total_windows": 300
+    },
+    {
+      "path": "chb10/chb10_12.edf",
+      "edf_duration_seconds": 7200.0,
+      "edf_header_sha256": "4961d3cefaf6cb0966576dfc92f2ad553f012fae51557a28135c679286ef5b27",
+      "edf_excerpt_records_sha256": "c5a825137685d6f7d9b6a83bc24e004fdf0ea09424022f5a73e1c03f508d2032",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          6313,
+          6348
+        ]
+      ],
+      "positive_windows": 9,
+      "total_windows": 300
+    },
+    {
+      "path": "chb11/chb11_82.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "061751a30d09709018f8131fdd84c87d337c1736af44266e409af633391e77db",
+      "edf_excerpt_records_sha256": "b73a44abfeafe177653883d2dfda9add85877bb6ac6d7a9be09054b3c58675e8",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          298,
+          320
+        ]
+      ],
+      "positive_windows": 6,
+      "total_windows": 300
+    },
+    {
+      "path": "chb12/chb12_06.edf",
+      "edf_duration_seconds": 3606.0,
+      "edf_header_sha256": "4847eb0c3ef2d09a0823ea17d7dd77d9bfe10b157d4697211efb26732290d85d",
+      "edf_excerpt_records_sha256": "961243dbceaafa044b92c9e86e16ddcc34a7401b917dab9aadda213268a484a5",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          1665,
+          1726
+        ],
+        [
+          3415,
+          3447
+        ]
+      ],
+      "positive_windows": 15,
+      "total_windows": 300
+    },
+    {
+      "path": "chb13/chb13_19.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "44aa0ec6a6cba7f781b6b729cfd9ce94e5539fbbb7fa7a0a8d93de2374ccad99",
+      "edf_excerpt_records_sha256": "263e9a615909acea4003d0c9f91d47d92c39662757974e202a7afaf3c84bba48",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2077,
+          2121
+        ]
+      ],
+      "positive_windows": 11,
+      "total_windows": 300
+    },
+    {
+      "path": "chb14/chb14_03.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "b1a281791be3fd0fd815857b1bda197cf325132671aa1104b4076bf8bd62cf9d",
+      "edf_excerpt_records_sha256": "a06a699f4da8172e3852c216b80f61bd11d97bef2080b088073963cae56f34da",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          1986,
+          2000
+        ]
+      ],
+      "positive_windows": 4,
+      "total_windows": 300
+    },
+    {
+      "path": "chb15/chb15_06.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "b8bb8bfbda3b77c0bc6714b05a7169223e178159a4ca30c990e9979353cb9e77",
+      "edf_excerpt_records_sha256": "eafa84b11762062724cfdc933174d3b8b4dad45fa7b2184088af687a282906f1",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        19,
+        20,
+        21,
+        22
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          272,
+          397
+        ]
+      ],
+      "positive_windows": 31,
+      "total_windows": 300
+    },
+    {
+      "path": "chb16/chb16_10.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "3f8adcffbae87c9750414335a9792b97a3a893da0e5d4afd24e3b9dc7a9b74e0",
+      "edf_excerpt_records_sha256": "66df0abc9a2f7f0825a8c59ec4ef6bf0b264737d6fa64c31bf36b384e5d4e9d8",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2290,
+          2299
+        ]
+      ],
+      "positive_windows": 3,
+      "total_windows": 300
+    },
+    {
+      "path": "chb17/chb17a_03.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "701db8a7749d0769914351968b995efd2864d78e881500c8e5ee47e8ddeb91fd",
+      "edf_excerpt_records_sha256": "fd25cd885f4af2ab0d6587b6592c3896f8fe0bbc9af4578e759ca06033051090",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          2282,
+          2372
+        ]
+      ],
+      "positive_windows": 23,
+      "total_windows": 300
+    },
+    {
+      "path": "chb18/chb18_29.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "1cd9a761c06deacb5f54956f739833c95f6cb9a089eaab439b8947085f659236",
+      "edf_excerpt_records_sha256": "e24db6c01ff6bfd48d5d885c8580d8c77a7b31286e900b768ff3c96ed167f0c2",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          3477,
+          3527
+        ]
+      ],
+      "positive_windows": 13,
+      "total_windows": 300
+    },
+    {
+      "path": "chb19/chb19_28.edf",
+      "edf_duration_seconds": 3612.0,
+      "edf_header_sha256": "c830d39ced77d130204f1c95822eafb640f81de1d5a716afd6f03711b311d692",
+      "edf_excerpt_records_sha256": "d485831ead405d2c91fd66a5127d6f09431add2fde35be44faade5cbd2d4740f",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          299,
+          377
+        ]
+      ],
+      "positive_windows": 19,
+      "total_windows": 300
+    },
+    {
+      "path": "chb20/chb20_12.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "036bb1ce750b3acd08c5bf0962ce45bec009a0d36905b057cf30f3da80831243",
+      "edf_excerpt_records_sha256": "109663b89e24c98eb0b4695d411b3ba6ffcbdab01bfb4fe27f8b076427c1739b",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          94,
+          123
+        ]
+      ],
+      "positive_windows": 8,
+      "total_windows": 300
+    },
+    {
+      "path": "chb22/chb22_20.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "bda27a54ad2394a6bf18735eab87f5395020e9826aa3c7b90e21098f45805911",
+      "edf_excerpt_records_sha256": "36f8d4c0601fb9095b2201df17df9df49b470799df98aa89a12583075685b823",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        18,
+        19,
+        20,
+        21
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          3367,
+          3425
+        ]
+      ],
+      "positive_windows": 14,
+      "total_windows": 300
+    },
+    {
+      "path": "chb23/chb23_06.edf",
+      "edf_duration_seconds": 7486.0,
+      "edf_header_sha256": "00db5f957ad4256b2daf695ae9e2823629b8db3adbc43c914d1012ddc7c11cd6",
+      "edf_excerpt_records_sha256": "83bd9f158eee8275d138a2bf70b9d212cbcde565854ccb9e1841558f375add75",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          3962,
+          4075
+        ]
+      ],
+      "positive_windows": 29,
+      "total_windows": 300
+    },
+    {
+      "path": "chb24/chb24_01.edf",
+      "edf_duration_seconds": 3600.0,
+      "edf_header_sha256": "76dedc4a5250df62036d4c5dcf38f40952f564ebdb594eb3d4b7c61157506b80",
+      "edf_excerpt_records_sha256": "d87570fc5bd500d148e77af69389a06d41a4ae0d4df1a7d33a0a6fd36ad49541",
+      "source_channel_indices_zero_based": [
+        0,
+        1,
+        2,
+        3,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_channel_labels": [
+        "FP1-F7",
+        "F7-T7",
+        "T7-P7",
+        "P7-O1",
+        "FP2-F8",
+        "F8-T8",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "channel_polarities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "source_seizure_intervals_seconds": [
+        [
+          480,
+          505
+        ],
+        [
+          2451,
+          2476
+        ]
+      ],
+      "positive_windows": 6,
+      "total_windows": 300
+    }
+  ]
+}

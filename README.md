@@ -1,10 +1,16 @@
-# SNN vs CNN for Bonn EEG seizure detection
+# EEG seizure detection across Bonn, CHB-MIT, and Siena
 
-This project compares classification performance and estimated synaptic arithmetic costs for matched CNN and spiking CNN baselines on the Bonn EEG dataset. See the [literature notes](paper/day-1-literature.md), [experiment plan](paper/day-1-experiment.md), [work progress](WORK_PROGRESS.md), and [repository structure](STRUCTURE.md).
+This project compares conventional and spiking EEG seizure detectors. The Bonn experiments measure window classification and modeled synaptic arithmetic. The CHB-MIT and Siena experiments test detection on held-out patients and transfer between scalp EEG datasets. [Original protocol and hypotheses](paper/day-1-experiment.md) · [Literature review](paper/day-1-literature.md) · [Zotero bibliography](paper/references.ris)
 
-গবেষণার প্রশ্ন, ডেটা, মডেল ও ফলাফল ধাপে ধাপে বুঝতে [বাংলা গবেষণা নির্দেশিকা](paper/গবেষণা-নির্দেশিকা.md) পড়ুন।
+## Patient-separated scalp EEG and matched Bonn heads
 
-## Advanced benchmark
+The new scalp benchmark covers 37 distinct patients and 11,100 four-second windows from selected 20-minute excerpts. It compares four detectors on held-out patients and in both cross-dataset directions. Siena-trained boosting detected 18 of 23 CHB-MIT events, with 84.31 false alerts per background hour. In the reverse direction, CHB-MIT-trained spectral logistic detected 5 of 14 Siena events with 1.81 false alerts per background hour. The rates describe the sampled excerpts. [Methods, results, and replay](paper/external-benchmark.md)
+
+On 425 Bonn development files, the feature-matched dense and spiking heads averaged 0.9293 and 0.9277 seizure F1, respectively. The spiking head used 38.7% less modeled synaptic arithmetic energy. [Matched-head analysis](results/bonn-head-comparison/README.md)
+
+Explore the workflow, detection results, and energy estimates in the [HTML research diagram](paper/eeg-seizure-research-diagram.html) or [PDF research diagram](paper/eeg-seizure-research-diagram.pdf).
+
+## Advanced Bonn benchmark
 
 The follow-up adds spectral–temporal features to an SVM, a waveform-plus-spectrum CNN, and a hybrid feature SNN. Each improved over its original counterpart on Bonn's reused test split.
 
@@ -27,7 +33,7 @@ The CNN and validation-selected SNN were each trained on Apple MPS with three pa
 | CNN | 0.912 ± 0.006 | 0.782 ± 0.020 | 0.786 ± 0.041 | 0.944 ± 0.005 | 0.944 ± 0.011 | 153.57 |
 | SNN, delta, T=5 | 0.796 ± 0.072 | 0.371 ± 0.336 | 0.408 ± 0.354 | 0.893 ± 0.125 | 0.682 ± 0.168 | 6.24 ± 2.82 |
 
-The SNN used about one twenty-fifth of the CNN's estimated synaptic arithmetic energy and missed the proposed 0.03 F1 tolerance. One SNN seed predicted every test window as non-seizure. The arithmetic estimate excludes encoding, memory, pooling, bias and neuron state updates. The [full results](results/test-summary.csv) include all six SNN settings and the intracranial slice. See the [results and viva notes](paper/results-and-viva-notes.md) for interpretation and limitations.
+The SNN used about one twenty-fifth of the CNN's estimated synaptic arithmetic energy. The paired SNN-minus-CNN F1 difference was −0.4103, with a 95% recording-bootstrap interval of −0.4864 to −0.3167, exceeding the proposed 0.03 tolerance in magnitude. Seed 29 predicted every test window as non-seizure. The arithmetic estimate excludes encoding, memory, pooling, bias and neuron state updates. [Full results and encoder sweep](results/test-summary.csv) · [Paired F1 interval](results/paired-f1-recording-bootstrap.csv) · [Layer operation counts](results/test-energy-by-layer.csv)
 
 ## Local environment
 

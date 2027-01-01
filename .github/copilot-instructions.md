@@ -1,10 +1,12 @@
-Project: SNN vs CNN for EEG seizure detection (thesis).
-Stack: Python 3.11, PyTorch (device = mps if available), snnTorch, MNE,
-scikit-learn, numpy, pandas, matplotlib.
-Rules:
-- Always set seeds (random, numpy, torch) via utils/seed.py
-- Never use the test set for tuning or early stopping
-- Split by patient/recording, never by random window
-- Use type hints, docstrings, and YAML configs, no hardcoded paths
-- Log accuracy, F1, sensitivity, specificity, AUC to results/*.csv
-- Keep models small enough for a MacBook Air M1
+# Copilot instructions
+
+Follow [AGENTS.md](../AGENTS.md) and read the handoff files first.
+
+Research integrity rules:
+- Never invent or estimate a result, citation, or dataset fact; write TBD.
+- Every paper number must trace to a script and results file.
+- Never use test data for training, feature selection, threshold choice, or model selection.
+- Never delete or overwrite old results, including bad ones. Never commit raw data.
+- Do not claim “first,” “clinically ready,” or hardware energy savings without evidence.
+- Give a link or DOI for every citation and state whether the full text was read.
+- Ask before downloading large data, deleting files, installing system software, or pushing to GitHub.
